@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule: # what Alpine Linux deletes breaks the build without any change
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_HOME: ${{ github.workspace }}/build/cargo
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: build/cargo
+          key: test-${{ hashFiles('**/Cargo.lock') }}
+      - name: Rust
+        run: rustup toolchain install --no-self-update # the one in rust-toolchain.toml
+      - run: cd src/gui && cargo test --locked --target x86_64-unknown-linux-gnu
+
+  image:
+    name: Build the image from nothing
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends just bc bison flex libelf-dev
+          rustup toolchain install --no-self-update # the one in rust-toolchain.toml
+      - run: tools/alpine-gone.sh
+      - run: just image

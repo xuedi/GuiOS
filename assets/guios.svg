@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img">
+  <title>GuiOS, a screen with one window and nothing around it</title>
+  <rect x="8" y="20" width="144" height="120" rx="12" fill="#14171f" stroke="#3a4256" stroke-width="4"/>
+  <path d="M10 32a10 10 0 0 1 10-10h120a10 10 0 0 1 10 10v8H10z" fill="#232936"/>
+  <rect x="18" y="26" width="28" height="10" rx="2" fill="#3d8bfd"/>
+  <rect x="50" y="29" width="16" height="4" rx="2" fill="#5b657c"/>
+  <rect x="116" y="40" width="34" height="98" fill="#232936"/>
+  <g fill="#3d8bfd">
+    <rect x="121" y="58" width="4" height="8"/><rect x="127" y="52" width="4" height="14"/>
+    <rect x="133" y="55" width="4" height="11"/><rect x="139" y="47" width="4" height="19"/>
+  </g>
+  <rect x="121" y="74" width="24" height="56" rx="5" fill="#4b566e"/>
+  <path d="M121 86h24M121 98h24M121 112h24" stroke="#14171f" stroke-width="2"/>
+  <rect x="22" y="52" width="82" height="66" rx="6" fill="#1d212b" stroke="#3a4256" stroke-width="2"/>
+  <path d="M23 64h80" stroke="#3a4256" stroke-width="2"/>
+  <path d="M34 78l10 8-10 8" fill="none" stroke="#e8ebf2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="52" y="88" width="14" height="8" fill="#3d8bfd"/>
+</svg>

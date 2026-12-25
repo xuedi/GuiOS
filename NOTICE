@@ -1,0 +1,22 @@
+GuiOS
+Copyright (C) 2026 - Daniel Koch (https://github.com/xuedi)
+
+GuiOS contains work from other people. This file names them, as their licenses ask. Everything
+else is under the EUPL v1.2, see LICENSE.
+
+Fonts
+
+- Noto Sans Mono, reduced to ASCII. Copyright 2022 The Noto Project Authors, SIL Open Font
+  License 1.1, see src/gui/assets/NotoSansMono-LICENSE.
+- Lucide, reduced to the icons in use. ISC License, some icons from Feather under the MIT
+  License, see src/gui/assets/lucide-LICENSE.
+
+Code
+
+- The function "random" in src/gui/src/platform/gpu/painter.wgsl is "Hash without Sine", Copyright
+  (c) 2014 David Hoskins, MIT License, see src/gui/src/platform/gpu/hash-LICENSE.
+
+Downloaded when building
+
+Linux, Mesa, Servo, the packages of Alpine Linux and the Rust libraries are not part of this
+repository and keep their own licenses. Whoever passes on built images has to follow them.

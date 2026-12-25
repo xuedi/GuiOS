@@ -1,0 +1,87 @@
+# Merged on top of `make tinyconfig` (everything off). Add only what is needed.
+CONFIG_64BIT=y
+CONFIG_BINFMT_ELF=y
+CONFIG_BLK_DEV_INITRD=y
+# The browser comes as an image of its own, compressed with zstd
+CONFIG_RD_ZSTD=y
+
+# Rust's std needs futexes for locks and threads
+CONFIG_FUTEX=y
+
+# Text output on the serial port
+CONFIG_PRINTK=y
+CONFIG_TTY=y
+CONFIG_SERIAL_8250=y
+CONFIG_SERIAL_8250_CONSOLE=y
+CONFIG_CMDLINE_BOOL=y
+CONFIG_CMDLINE="console=ttyS0 loglevel=4 ip=dhcp"
+
+# Graphics: device files, PCI and QEMU's standard VGA card, for drawing with the CPU
+CONFIG_DEVTMPFS=y
+CONFIG_PCI=y
+CONFIG_DRM=y
+CONFIG_DRM_BOCHS=y
+# Write-combining for video memory; without it a frame takes 66 ms to copy
+CONFIG_MTRR=y
+CONFIG_X86_PAT=y
+
+# Input: QEMU's virtual keyboard, and tablet so the pointer follows the host's mouse
+CONFIG_INPUT_EVDEV=y
+CONFIG_VIRTIO_MENU=y
+CONFIG_VIRTIO_PCI=y
+CONFIG_VIRTIO_INPUT=y
+
+# Lets the machine really turn off instead of only halting
+CONFIG_ACPI=y
+
+# Steady 60 frames per second; without it sleeping is only accurate to 4 ms
+CONFIG_HIGH_RES_TIMERS=y
+
+# CPU usage: /proc/uptime, and idle time that is measured instead of estimated
+CONFIG_PROC_FS=y
+CONFIG_NO_HZ_IDLE=y
+
+# QEMU's virtual graphics card, which passes Vulkan on to the real one
+CONFIG_DRM_VIRTIO_GPU=y
+CONFIG_DRM_VIRTIO_GPU_KMS=y
+
+# The graphics driver looks up the card here
+CONFIG_SYSFS=y
+
+# System calls that Mesa and its libraries use
+CONFIG_SHMEM=y
+CONFIG_TMPFS=y
+CONFIG_EPOLL=y
+CONFIG_EVENTFD=y
+CONFIG_POSIX_TIMERS=y
+CONFIG_FILE_LOCKING=y
+CONFIG_ADVISE_SYSCALLS=y
+CONFIG_MULTIUSER=y
+
+# The browser, and how it talks to the app
+CONFIG_UNIX=y
+CONFIG_MEMFD_CREATE=y
+CONFIG_MEMBARRIER=y
+CONFIG_INOTIFY_USER=y
+CONFIG_SIGNALFD=y
+CONFIG_TIMERFD=y
+CONFIG_RSEQ=y
+
+# The driver has threads of its own, which should not have to wait for those of the app
+CONFIG_SMP=y
+
+# Files that stay: QEMU's virtual disk, and the filesystem on it
+CONFIG_BLOCK=y
+CONFIG_BLK_DEV=y
+CONFIG_VIRTIO_BLK=y
+CONFIG_EXT4_FS=y
+
+# Network: QEMU's virtual card. The kernel gets an address by itself (ip=dhcp above)
+CONFIG_NET=y
+CONFIG_INET=y
+CONFIG_IP_PNP=y
+CONFIG_IP_PNP_DHCP=y
+CONFIG_NETDEVICES=y
+CONFIG_VIRTIO_NET=y
+# On by default, but QEMU and the app only use IPv4
+# CONFIG_IPV6 is not set

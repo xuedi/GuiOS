@@ -1,0 +1,6 @@
+/build/
+/disk/*
+!/disk/mount/
+/disk/mount/*
+!/disk/mount/.gitkeep
+/.idea/

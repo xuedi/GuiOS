@@ -1,0 +1,44 @@
+# The files inside of the kernel. Paths on the right are relative to the kernel tree.
+dir /dev 0755 0 0
+dir /proc 0755 0 0
+dir /sys 0755 0 0
+dir /data 0755 0 0
+dir /tmp 0755 0 0
+dir /etc 0755 0 0
+slink /etc/resolv.conf /proc/net/pnp 0777 0 0
+nod /dev/console 0600 0 0 c 5 1
+file /init ../gui/x86_64-unknown-linux-musl/release/gui 0755 0 0
+
+# The graphics driver, and the libraries it needs
+dir /lib 0755 0 0
+dir /usr 0755 0 0
+dir /usr/lib 0755 0 0
+dir /usr/share 0755 0 0
+dir /usr/share/vulkan 0755 0 0
+dir /usr/share/vulkan/icd.d 0755 0 0
+file /lib/ld-musl-x86_64.so.1 ../driver/root/lib/ld-musl-x86_64.so.1 0755 0 0
+file /usr/share/vulkan/icd.d/virtio_icd.x86_64.json ../driver/root/usr/share/vulkan/icd.d/virtio_icd.x86_64.json 0644 0 0
+file /usr/lib/libgcc_s.so.1 ../driver/root/usr/lib/libgcc_s.so.1 0755 0 0
+file /usr/lib/libvulkan.so.1 ../driver/root/usr/lib/libvulkan.so.1 0755 0 0
+file /usr/lib/libvulkan_virtio.so ../driver/root/usr/lib/libvulkan_virtio.so 0755 0 0
+file /usr/lib/libz.so.1 ../driver/root/usr/lib/libz.so.1 0755 0 0
+file /usr/lib/libzstd.so.1 ../driver/root/usr/lib/libzstd.so.1 0755 0 0
+file /usr/lib/libdrm.so.2 ../driver/root/usr/lib/libdrm.so.2 0755 0 0
+file /usr/lib/libxcb.so.1 ../driver/root/usr/lib/libxcb.so.1 0755 0 0
+file /usr/lib/libX11-xcb.so.1 ../driver/root/usr/lib/libX11-xcb.so.1 0755 0 0
+file /usr/lib/libxcb-dri3.so.0 ../driver/root/usr/lib/libxcb-dri3.so.0 0755 0 0
+file /usr/lib/libxcb-present.so.0 ../driver/root/usr/lib/libxcb-present.so.0 0755 0 0
+file /usr/lib/libxcb-xfixes.so.0 ../driver/root/usr/lib/libxcb-xfixes.so.0 0755 0 0
+file /usr/lib/libxcb-sync.so.1 ../driver/root/usr/lib/libxcb-sync.so.1 0755 0 0
+file /usr/lib/libxcb-randr.so.0 ../driver/root/usr/lib/libxcb-randr.so.0 0755 0 0
+file /usr/lib/libxcb-shm.so.0 ../driver/root/usr/lib/libxcb-shm.so.0 0755 0 0
+file /usr/lib/libxshmfence.so.1 ../driver/root/usr/lib/libxshmfence.so.1 0755 0 0
+file /usr/lib/libwayland-client.so.0 ../driver/root/usr/lib/libwayland-client.so.0 0755 0 0
+file /usr/lib/libdisplay-info.so.3 ../driver/root/usr/lib/libdisplay-info.so.3 0755 0 0
+file /usr/lib/libudev.so.1 ../driver/root/usr/lib/libudev.so.1 0755 0 0
+file /usr/lib/libexpat.so.1 ../driver/root/usr/lib/libexpat.so.1 0755 0 0
+file /usr/lib/libXau.so.6 ../driver/root/usr/lib/libXau.so.6 0755 0 0
+file /usr/lib/libXdmcp.so.6 ../driver/root/usr/lib/libXdmcp.so.6 0755 0 0
+file /usr/lib/libffi.so.8 ../driver/root/usr/lib/libffi.so.8 0755 0 0
+file /usr/lib/libbsd.so.0 ../driver/root/usr/lib/libbsd.so.0 0755 0 0
+file /usr/lib/libmd.so.0 ../driver/root/usr/lib/libmd.so.0 0755 0 0

@@ -1,0 +1,50 @@
+# Alpine packages for building and running the browser, by name. alpine.lock has the exact
+# versions, also of everything these need; `just dependency-update` makes it from this list.
+# The system itself
+alpine-baselayout
+alpine-keys
+alpine-release
+apk-tools
+busybox
+musl-utils
+# Tools
+rust
+cargo
+clang23
+clang23-dev
+clang23-libclang
+llvm23
+llvm23-dev
+lld23
+g++
+make
+cmake
+meson
+ninja-build
+bison
+flex
+m4
+perl
+bash
+nasm
+git
+pkgconf
+python3
+py3-mako
+py3-packaging
+py3-yaml
+glslang
+# Libraries
+musl-dev
+linux-headers
+expat-dev
+fontconfig-dev
+freetype-dev
+libdrm-dev
+zlib-dev
+zstd-dev
+vulkan-headers
+vulkan-loader-dev
+# Goes into the image
+font-noto
+ca-certificates-bundle

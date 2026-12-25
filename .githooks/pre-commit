@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+# The unit tests have to pass before each commit. `just hooks` turns this on.
+set -euo pipefail
+
+just test

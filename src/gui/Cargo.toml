@@ -1,0 +1,28 @@
+[package]
+name = "gui"
+edition = "2024"
+description = "The one program that runs on GuiOS: windows, apps and drivers for screen and input"
+license = "EUPL-1.2"
+repository = "https://github.com/xuedi/GuiOS"
+rust-version = "1.95"
+publish = false
+
+[profile.release]
+lto = true
+panic = "abort"
+strip = true
+
+# Without it, the test that compares the graphics card with the CPU takes very long.
+[profile.test]
+opt-level = 1
+
+[dependencies]
+bytemuck = "1"
+drm = "0.15"
+egui = { version = "0.38", default-features = false }
+evdev = "0.13"
+fontdue = "0.9"
+miniz_oxide = "0.8"
+pollster = "1"
+rustix = { version = "1", features = ["event", "fs", "mount", "net", "system", "time"] }
+wgpu = { version = "31", default-features = false, features = ["drm", "std", "vulkan", "wgsl"] }

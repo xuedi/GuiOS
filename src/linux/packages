@@ -1,0 +1,23 @@
+# The graphics driver and everything it needs, as packages of Alpine Linux:
+# SHA256, repository, name, version. musl-dev is only used for linking.
+# Alpine deletes old versions, then `just dependency-update` takes the newer ones.
+0c00c71e64aaa40e23729a650313c534ba1e429def925016489302b1d49af055 main eudev-libs 3.2.15-r1
+8a28201f388942e81159dd804cf5910a73adae4c3c7ad41a6aa60b2569b4f748 main libbsd 0.12.2-r0
+0e38540bfdbaea48979b82ece0cd16ace42e176dccc482358221b8adfaf31aa3 main libdisplay-info 0.3.0-r1
+7d5e04a5a80172aeb8324d2e040a878920ae50d91061c0bcf5a40b357d8824ce main libdrm 2.4.134-r0
+1d397c489b4790fd35ff5d697882d5dfb3b91dc8d28b214812db36f7505760f6 main libexpat 2.11.0-r0
+85f6ea7727424c3f9102b5f5809c8b191e211471ff60c765877427c44f38ec36 main libffi 3.8.3-r0
+fa47fc50c5b1e8d99a4419203b64042d8c022e2d51d53c3770e3931a0ee68c16 main libgcc 15.2.0-r9
+a85a24f8be31a5d61426325864a884c5c9c2684a0557e8b4fb1375f06a3dcaf4 main libmd 1.3.0-r0
+72b12f1a2b00d1741ee61de41abbb4e48bb890d72a3e41448c78eb530d84adb6 main libx11 1.8.14-r0
+ddb80dec5642b0367352488e0e938a12709b48ba07c9c52be805c02e841140b1 main libxau 1.0.12-r0
+993fc68886a069c074e87ac3b8182b97af7635d21ccac6105f9ef0dc0fac96d9 main libxcb 1.17.0-r2
+a47c6bf18785807495076f3295c0efc9c98b1dfdd0bec24590ffd2f4072db9c5 main libxdmcp 1.1.5-r1
+225b301507c9637ee116cf1f6143f51f97f2adf5e24366f222f48cfe05e80500 main libxshmfence 1.3.3-r0
+0610cd1feaa9db7e2e94312c51a570d2336ee7506f742b02c1a15ff396bd22ab main mesa-vulkan-virtio 26.3.2-r0
+0edad905e671af26699520066eef10cb49d07345fe4d9752c16aa1219f9cd664 main musl 1.2.6-r7
+4919412b97031273abfb67a863b51a93b3cdbd7e76e8740d73a9409660c4843d main musl-dev 1.2.6-r7
+7431f79b2acb99d0b9771b3334ce774102b4a5ba55b720a475df9a4ddfbfabb0 main vulkan-loader 1.4.360-r0
+b9f240715e7f7cf14473cc3bc7e3de6c2089d607d8dad2ada4b8aaff6666a1e1 main wayland-libs-client 1.26.0-r0
+c81f2e580754a6bebb9b3a17034082d35cfa275723d5a27c47e8bfdfab18aca7 main zlib 1.4-r0
+caf4a298cda1f30b9c538dc51cd6871993f4595d2e05c95d611dab305a713b7b main zstd-libs 1.6.0-r1

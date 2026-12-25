@@ -1,0 +1,24 @@
+[package]
+name = "browser"
+edition = "2024"
+description = "The web browser of GuiOS, a program of its own that runs Servo"
+license = "EUPL-1.2"
+repository = "https://github.com/xuedi/GuiOS"
+publish = false
+
+[workspace]
+
+[dependencies]
+dpi = "0.1"
+euclid = "0.22"
+gleam = "0.15"
+glow = "0.17"
+khronos-egl = { version = "6", features = ["dynamic"] }
+rustix = { version = "1", features = ["event", "net", "std"] }
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs"] }
+servo = { version = "0.9", default-features = false, features = ["aws-lc-rs", "bundled", "harfrust", "js_jit"] }
+surfman = "0.14"
+url = "2.5"
+
+[profile.release]
+strip = true
